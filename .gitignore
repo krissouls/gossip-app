@@ -1,0 +1,5 @@
+node_modules
+data/
+gossip.db
+.DS_Store
+.env
