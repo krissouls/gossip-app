@@ -20,6 +20,19 @@ const postBtn = document.getElementById('postBtn');
 const postCounter = document.getElementById('postCounter');
 const categoryFilter = document.getElementById('categoryFilter');
 const errorMsg = document.getElementById('authError');
+const darkModeToggle = document.getElementById('darkModeToggle');
+
+// Theme Logic
+const THEME_KEY = 'gossip_theme';
+function applyTheme(isLight) {
+  document.body.classList.toggle('light-mode', isLight);
+  localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');
+  if (darkModeToggle) darkModeToggle.textContent = isLight ? '🌙 Dark Mode' : '☀️ Light Mode';
+}
+applyTheme(localStorage.getItem(THEME_KEY) === 'light');
+if (darkModeToggle) {
+  darkModeToggle.onclick = () => applyTheme(!document.body.classList.contains('light-mode'));
+}
 
 // Status Indicator for debugging
 const statusIndicator = document.createElement('div');
