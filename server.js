@@ -159,6 +159,6 @@ app.get('/api/stats', (req, res) => {
   res.json({ totalUsers, totalPosts, totalComments });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 Production Gossip App running on port ${PORT}`);
 });
