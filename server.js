@@ -102,7 +102,7 @@ app.get('/api/posts', (req, res) => {
     (SELECT COUNT(*) FROM comments WHERE post_id = p.id) as commentCount
     FROM posts p
     JOIN users u ON p.user_id = u.id
-    WHERE DATE(p.created_at, 'localtime') = DATE('now', 'localtime')
+    WHERE p.created_at >= DATETIME('now', '-24 hours', 'localtime')
     ORDER BY p.created_at DESC
   `).all();
   res.json(posts);
