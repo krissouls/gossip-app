@@ -288,16 +288,32 @@ body::before {
   flex-wrap: wrap;
 }
 
+/* Category Icons/Colors */
 .category-tag {
-  background: rgba(0, 212, 170, 0.15);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 212, 170, 0.1);
   color: var(--accent);
-  padding: 3px 8px;
-  border-radius: 12px;
+  padding: 4px 10px;
+  border-radius: 14px;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
+
+/* Share Button */
+.share-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+.share-btn:hover { color: var(--accent); background: rgba(0, 212, 170, 0.1); }
+
 
 .post-header {
   display: flex;
