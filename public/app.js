@@ -36,7 +36,7 @@ if (darkModeToggle) {
 
 // Status Indicator for debugging
 const statusIndicator = document.createElement('div');
-statusIndicator.style = 'position:fixed; bottom:10px; right:10px; background:rgba(0,0,0,0.7); color:#00ff00; padding:5px; font-size:10px; border-radius:5px; z-index:9999; pointer-events:none;';
+statusIndicator.style = 'position:fixed; top:12px; right:12px; background:rgba(0,0,0,0.7); color:#00ff00; padding:4px 8px; font-size:10px; border-radius:12px; z-index:9999; pointer-events:none; border:1px solid rgba(0,255,0,0.3);';
 document.body.appendChild(statusIndicator);
 function updateStatus(msg) { statusIndicator.textContent = msg; setTimeout(() => { if(statusIndicator.textContent === msg) statusIndicator.textContent = ''; }, 2000); }
 
