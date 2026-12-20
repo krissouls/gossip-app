@@ -7,31 +7,31 @@
   --border: #2a3a52;
   --fg: #f0f0f5;
   --muted: #7878a0;
-  --accent: #00d4aa;
-  --accent-hover: #00f5c4;
+  --accent: #ff7eb9;
+  --accent-hover: #ff9dcc;
   --error: #ff6b6b;
-  --success: #00d4aa;
+  --success: #ff7eb9;
 }
 
 /* Light mode */
 body.light-mode {
-  --bg: #f5f5f7;
+  --bg: #fff5f8;
   --card: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f0f2f8;
-  --border: #e0e7ff;
-  --fg: #1a1a2e;
-  --muted: #6b7280;
-  --accent: #00b894;
-  --accent-hover: #00d4aa;
+  --surface-2: #fff0f5;
+  --border: #ffdeeb;
+  --fg: #4a1d2e;
+  --muted: #a07889;
+  --accent: #ff4d94;
+  --accent-hover: #ff7eb9;
   --error: #e74c3c;
-  --success: #00b894;
+  --success: #ff4d94;
 }
 
 /* Background pattern */
 body::before {
   background-image:
-    radial-gradient(rgba(0, 212, 170, 0.03) 1px, transparent 1px),
+    radial-gradient(rgba(255, 126, 185, 0.05) 1px, transparent 1px),
     linear-gradient(rgba(13, 13, 26, 0.1) 1px, transparent 1px);
   background-size: 60px 60px, 100% 20px;
   pointer-events: none;
@@ -40,8 +40,8 @@ body::before {
 
 .light-mode::before {
   background-image:
-    radial-gradient(rgba(0, 212, 170, 0.08) 1px, transparent 1px),
-    linear-gradient(rgba(240, 240, 245, 0.05) 1px, transparent 1px);
+    radial-gradient(rgba(255, 77, 148, 0.1) 1px, transparent 1px),
+    linear-gradient(rgba(255, 245, 248, 0.05) 1px, transparent 1px);
 }
 
 * {
