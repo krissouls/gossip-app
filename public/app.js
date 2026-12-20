@@ -1,5 +1,8 @@
 // ===== Anonymous Gossip App - Complete Frontend =====
-const API_BASE = window.location.origin;
+// Automatically detect if we are on local Wi-Fi or on the public Render URL
+const API_BASE = window.location.hostname === 'localhost' || window.location.hostname.startsWith('192.168')
+  ? `http://${window.location.hostname}:3000`
+  : window.location.origin;
 
 let currentUser = null;
 let posts = [];
