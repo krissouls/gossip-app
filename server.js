@@ -19,7 +19,8 @@ db.exec(`
     id TEXT PRIMARY KEY,
     username TEXT UNIQUE,
     password TEXT,
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    last_seen TEXT
   );
 
   CREATE TABLE IF NOT EXISTS posts (
@@ -75,13 +76,15 @@ function authenticateToken(req, res, next) {
     const dbUser = db.prepare('SELECT 1 FROM users WHERE id = ?').get(user.id);
     if (!dbUser) {
       try {
-        // Automatically restore user from their valid JWT if the database was wiped/reset
         db.prepare('INSERT OR IGNORE INTO users (id, username, password) VALUES (?, ?, ?)')
           .run(user.id, user.username, 'restored_session');
       } catch (e) {
         console.error('Failed to auto-restore user:', e);
       }
     }
+    // Update active status
+    db.prepare('UPDATE users SET last_seen = ? WHERE id = ?').run(new Date().toISOString(), user.id);
+
 
     req.user = user;
     next();
@@ -175,7 +178,11 @@ app.get('/api/stats', (req, res) => {
   const totalUsers = db.prepare('SELECT COUNT(*) as count FROM users').get().count;
   const totalPosts = db.prepare('SELECT COUNT(*) as count FROM posts').get().count;
   const totalComments = db.prepare('SELECT COUNT(*) as count FROM comments').get().count;
-  res.json({ totalUsers, totalPosts, totalComments });
+
+  const threeMinutesAgo = new Date(Date.now() - 3 * 60 * 1000).toISOString();
+  const activeUsers = db.prepare('SELECT COUNT(*) as count FROM users WHERE last_seen >= ?').get(threeMinutesAgo).count;
+
+  res.json({ totalUsers, totalPosts, totalComments, activeUsers: Math.max(1, activeUsers) });
 });
 
 app.listen(PORT, '0.0.0.0', () => {

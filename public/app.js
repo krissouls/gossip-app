@@ -77,7 +77,7 @@ async function loadStats() {
     const postCountEl = document.getElementById('postCount');
     const userCountEl = document.getElementById('userCount');
     if (postCountEl) postCountEl.textContent = `${data.totalPosts} posts`;
-    if (userCountEl) userCountEl.textContent = `${data.totalUsers} users`;
+    if (userCountEl) userCountEl.textContent = `${data.activeUsers || 1} active now`;
   } catch (e) {}
 }
 
