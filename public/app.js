@@ -281,8 +281,22 @@ window.closeModal = closeModal;
 (async () => {
   const saved = localStorage.getItem('gossip_user');
   if (saved) {
-    currentUser = JSON.parse(saved);
-    showMain();
+    try {
+      const user = JSON.parse(saved);
+      // Verify stored session with backend
+      const res = await fetch(`${API_BASE}/api/verify`, {
+        headers: { 'Authorization': `Bearer ${user.token}` }
+      });
+      if (res.ok) {
+        currentUser = user;
+        showMain();
+      } else {
+        localStorage.removeItem('gossip_user');
+        showAuth();
+      }
+    } catch (e) {
+      showAuth();
+    }
   } else {
     showAuth();
   }

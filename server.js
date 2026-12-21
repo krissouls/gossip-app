@@ -119,6 +119,10 @@ app.post('/api/login', (req, res) => {
   }
 });
 
+app.get('/api/verify', authenticateToken, (req, res) => {
+  res.json({ valid: true, user: req.user });
+});
+
 app.get('/api/posts', (req, res) => {
   const posts = db.prepare(`
     SELECT p.*, u.username,
