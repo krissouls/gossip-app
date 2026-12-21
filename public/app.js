@@ -70,11 +70,23 @@ function showToast(msg, type = 'success') {
 }
 
 // App Logic
+async function loadStats() {
+  try {
+    const res = await fetch(`${API_BASE}/api/stats`);
+    const data = await res.json();
+    const postCountEl = document.getElementById('postCount');
+    const userCountEl = document.getElementById('userCount');
+    if (postCountEl) postCountEl.textContent = `${data.totalPosts} posts`;
+    if (userCountEl) userCountEl.textContent = `${data.totalUsers} users`;
+  } catch (e) {}
+}
+
 async function loadPosts() {
   try {
     const res = await fetch(`${API_BASE}/api/posts`);
     posts = await res.json();
     renderPosts();
+    loadStats();
     updateStatus('Synced');
   } catch (e) {
     updateStatus('Sync Error');

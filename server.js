@@ -27,7 +27,7 @@ db.exec(`
     user_id TEXT,
     content TEXT,
     category TEXT DEFAULT 'all',
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    created_at TEXT,
     FOREIGN KEY(user_id) REFERENCES users(id)
   );
 
@@ -133,7 +133,8 @@ app.post('/api/posts', authenticateToken, (req, res) => {
   try {
     const { content, category } = req.body;
     const id = uuidv4();
-    db.prepare('INSERT INTO posts (id, user_id, content, category) VALUES (?, ?, ?, ?)').run(id, req.user.id, content, category || 'all');
+    const createdAt = new Date().toISOString();
+    db.prepare('INSERT INTO posts (id, user_id, content, category, created_at) VALUES (?, ?, ?, ?, ?)').run(id, req.user.id, content, category || 'all', createdAt);
     res.json({ id });
   } catch (e) {
     console.error('Post creation error:', e);
