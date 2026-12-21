@@ -1,8 +1,6 @@
 // ===== Anonymous Gossip App - Complete Frontend =====
-// Automatically detect if we are on local Wi-Fi or on the public Render URL
-const API_BASE = window.location.hostname === 'localhost' || window.location.hostname.startsWith('192.168')
-  ? `http://${window.location.hostname}:3000`
-  : window.location.origin;
+// Use relative URL so it works seamlessly on any domain/port/IP
+const API_BASE = '';
 
 let currentUser = null;
 let posts = [];
@@ -133,7 +131,7 @@ async function postGossip() {
       showToast(data.error || 'Failed to post', 'error');
     }
   } catch (e) {
-    showToast('Network error', 'error');
+    showToast(e.message || 'Network error', 'error');
   }
 }
 
