@@ -1,6 +1,8 @@
 // ===== Anonymous Gossip App - Complete Frontend =====
-// Use relative URL so it works seamlessly on any domain/port/IP
-const API_BASE = '';
+// Bulletproof API base for local port 3000 / IP testing vs Render production
+const API_BASE = window.location.hostname === 'localhost' || window.location.hostname.startsWith('192.168')
+  ? `http://${window.location.hostname}:3000`
+  : window.location.origin;
 
 let currentUser = null;
 let posts = [];
