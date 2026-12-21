@@ -70,6 +70,19 @@ function authenticateToken(req, res, next) {
   if (!token) return res.status(401).json({ error: 'Auth required' });
   jwt.verify(token, JWT_SECRET, (err, user) => {
     if (err) return res.status(403).json({ error: 'Invalid token' });
+
+    // Check if user exists in DB (handling Render free tier ephemeral disk wipes)
+    const dbUser = db.prepare('SELECT 1 FROM users WHERE id = ?').get(user.id);
+    if (!dbUser) {
+      try {
+        // Automatically restore user from their valid JWT if the database was wiped/reset
+        db.prepare('INSERT OR IGNORE INTO users (id, username, password) VALUES (?, ?, ?)')
+          .run(user.id, user.username, 'restored_session');
+      } catch (e) {
+        console.error('Failed to auto-restore user:', e);
+      }
+    }
+
     req.user = user;
     next();
   });
@@ -119,10 +132,6 @@ app.get('/api/posts', (req, res) => {
 app.post('/api/posts', authenticateToken, (req, res) => {
   try {
     const { content, category } = req.body;
-    const userExists = db.prepare('SELECT 1 FROM users WHERE id = ?').get(req.user.id);
-    if (!userExists) {
-      return res.status(401).json({ error: 'User session expired. Please log out and log back in.' });
-    }
     const id = uuidv4();
     db.prepare('INSERT INTO posts (id, user_id, content, category) VALUES (?, ?, ?, ?)').run(id, req.user.id, content, category || 'all');
     res.json({ id });
