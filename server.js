@@ -117,10 +117,19 @@ app.get('/api/posts', (req, res) => {
 });
 
 app.post('/api/posts', authenticateToken, (req, res) => {
-  const { content, category } = req.body;
-  const id = uuidv4();
-  db.prepare('INSERT INTO posts (id, user_id, content, category) VALUES (?, ?, ?, ?)').run(id, req.user.id, content, category || 'all');
-  res.json({ id });
+  try {
+    const { content, category } = req.body;
+    const userExists = db.prepare('SELECT 1 FROM users WHERE id = ?').get(req.user.id);
+    if (!userExists) {
+      return res.status(401).json({ error: 'User session expired. Please log out and log back in.' });
+    }
+    const id = uuidv4();
+    db.prepare('INSERT INTO posts (id, user_id, content, category) VALUES (?, ?, ?, ?)').run(id, req.user.id, content, category || 'all');
+    res.json({ id });
+  } catch (e) {
+    console.error('Post creation error:', e);
+    res.status(500).json({ error: 'Failed to create post: ' + e.message });
+  }
 });
 
 app.post('/api/posts/:postId/like', authenticateToken, (req, res) => {
