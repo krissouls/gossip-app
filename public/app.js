@@ -121,17 +121,19 @@ async function postGossip() {
       body: JSON.stringify({ content, category: 'all' })
     });
 
+    const text = await res.text();
     if (res.ok) {
       newPostEl.value = '';
       postCounter.textContent = '0/1200';
       showToast('Gossip shared!');
       loadPosts();
     } else {
-      const data = await res.json();
-      showToast(data.error || 'Failed to post', 'error');
+      console.error('Post failed:', text);
+      showToast(`Error: ${res.status} ${text.substring(0, 30)}`, 'error');
     }
   } catch (e) {
-    showToast(e.message || 'Network error', 'error');
+    console.error('Post network error:', e);
+    showToast('Network error: ' + e.message, 'error');
   }
 }
 
